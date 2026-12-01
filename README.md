@@ -9,13 +9,15 @@ Grammar rules can be added programmaticaly or stored on a text file in a very in
 
 ## Live examples
 
-I used TinyGrammar for two generators, you can try them on my site:
+Try three generators built with Tiny Grammar:
 
-* [Tecnichese generator](http://massimobarbieri.it/it/Tecnichese) is a funny nonsense-technical Italian sentence generator
+* [Tecnichese Generator](https://www.massimobarbieri.it/projects/tecnichese/) is a funny nonsense-technical Italian sentence generator.
 
-* [Sonic Pi nonsense music generator](http://massimobarbieri.it/en/SonicPiGenerator) is a generator of code for [Sonic Pi](http://sonic-pi.net), the "Live Coding Music Synth" created by Sam Aaron.
+* [Hydra code Generator](https://www.massimobarbieri.it/music/hydra-generator/) generates code for live visuals.
 
-Both grammar definitions are included in the Examples folder.
+* [Sonic Pi Generator](https://www.massimobarbieri.it/music/sonic-pi-generator/) is a generator of code for [Sonic Pi](http://sonic-pi.net), the "Live Coding Music Synth" created by Sam Aaron.
+
+The three grammar definitions are in [Examples](Examples/).
 
 ## Environment
 
@@ -31,4 +33,4 @@ dotnet run --project MB.TinyGrammar.ConsoleApplication -- Examples/grammarExampl
 
 GNU GENERAL PUBLIC LICENSE V 3
 
-Copyright (C) [Massimo Barbieri](http://www.massimobarbieri.it) 
+Copyright (C) [Massimo Barbieri](https://www.massimobarbieri.it/)
