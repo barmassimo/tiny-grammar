@@ -19,9 +19,13 @@ Both grammar definitions are included in the Examples folder.
 
 ## Environment
 
-* .NET Framework / C#
-* XUnit
-* No external dependencies
+Requires the .NET 10 SDK. The library and CLI have no external dependencies. Tests use xUnit.
+
+```sh
+dotnet build
+dotnet test
+dotnet run --project MB.TinyGrammar.ConsoleApplication -- Examples/grammarExample.txt
+```
 
 ## License
 

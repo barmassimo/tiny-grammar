@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,12 +17,12 @@ namespace MB.TinyGrammar.Core.Test
         public void AddSymbol()
         {
             var g = new Grammar();
-            Assert.Equal(0, g.Symbols.Count);
+            Assert.Empty(g.Symbols);
 
             var subject = new Symbol("SUBJECT");
             g.AddSymbol(subject);
 
-            Assert.Equal(1, g.Symbols.Count);
+            Assert.Single(g.Symbols);
         }
 
         [Fact]
@@ -36,7 +36,7 @@ namespace MB.TinyGrammar.Core.Test
             Exception ex = Assert.Throws<TinyGrammarException>(() => g.AddSymbol(subject));
             Assert.Equal("Symbol already present.", ex.Message);
 
-            Assert.Equal(1, g.Symbols.Count);
+            Assert.Single(g.Symbols);
         }
 
         [Fact]
@@ -47,8 +47,8 @@ namespace MB.TinyGrammar.Core.Test
             var subject = new Symbol("SUBJECT");
             g.AddSubstitution(subject, new Sentence("John"));
 
-            Assert.Equal(1, g.Symbols.Count);
-            Assert.Equal(1, g.Substitutions.Count);
+            Assert.Single(g.Symbols);
+            Assert.Single(g.Substitutions);
             Assert.Equal(subject, g.Substitutions[0].Symbol);
         }
 
@@ -204,16 +204,16 @@ namespace MB.TinyGrammar.Core.Test
         {
             var parser = new TextParser();
 
-            var text = File.ReadAllText(@"../../../Examples/grammarExample.txt");
+            var text = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Examples", "grammarExample.txt"));
 
             var g = parser.GrammarFromText(text);
 
             Assert.Equal("SUBJECT", g.StartSymbol.Name);
 
             Assert.Equal(3, g.Symbols.Count);
-            Assert.Equal(g.Symbols[0].Name, "SUBJECT");
-            Assert.Equal(g.Symbols[1].Name, "ANIMAL");
-            Assert.Equal(g.Symbols[2].Name, "PERSON");
+            Assert.Equal("SUBJECT", g.Symbols[0].Name);
+            Assert.Equal("ANIMAL", g.Symbols[1].Name);
+            Assert.Equal("PERSON", g.Symbols[2].Name);
 
             Assert.Equal(6, g.Substitutions.Count);
             Assert.Equal(g.Substitutions[0].Symbol, g.Symbols[0]);
@@ -222,12 +222,12 @@ namespace MB.TinyGrammar.Core.Test
             Assert.Equal(g.Substitutions[3].Symbol, g.Symbols[1]);
             Assert.Equal(g.Substitutions[4].Symbol, g.Symbols[1]);
             Assert.Equal(g.Substitutions[5].Symbol, g.Symbols[2]);
-            Assert.Equal(g.Substitutions[0].Sentence.Expression, "{ANIMAL}");
-            Assert.Equal(g.Substitutions[1].Sentence.Expression, "{PERSON}");
-            Assert.Equal(g.Substitutions[2].Sentence.Expression, "a dog");
-            Assert.Equal(g.Substitutions[3].Sentence.Expression, "a cat");
-            Assert.Equal(g.Substitutions[4].Sentence.Expression, "{PERSON}'s dog");
-            Assert.Equal(g.Substitutions[5].Sentence.Expression, "John");
+            Assert.Equal("{ANIMAL}", g.Substitutions[0].Sentence.Expression);
+            Assert.Equal("{PERSON}", g.Substitutions[1].Sentence.Expression);
+            Assert.Equal("a dog", g.Substitutions[2].Sentence.Expression);
+            Assert.Equal("a cat", g.Substitutions[3].Sentence.Expression);
+            Assert.Equal("{PERSON}'s dog", g.Substitutions[4].Sentence.Expression);
+            Assert.Equal("John", g.Substitutions[5].Sentence.Expression);
 
             var results = new string[100];
             for (int i = 0; i < 100; i++)
@@ -248,7 +248,7 @@ namespace MB.TinyGrammar.Core.Test
         {
             var parser = new TextParser();
 
-            var text = File.ReadAllText(@"../../../Examples/tecnicheseGrammarExample.txt");
+            var text = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Examples", "tecnicheseGrammarExample.txt"));
 
             var g = parser.GrammarFromText(text);
 

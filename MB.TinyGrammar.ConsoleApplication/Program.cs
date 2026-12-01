@@ -1,4 +1,4 @@
-﻿using MB.TinyGrammar.Core;
+using MB.TinyGrammar.Core;
 using MB.TinyGrammar.Core.Parsers;
 using System;
 using System.Collections.Generic;
@@ -102,7 +102,7 @@ namespace MB.TinyGrammar.ConsoleApplication
         private static void Usage()
         {
             var version = FileVersionInfo.GetVersionInfo(@"MB.TinyGrammar.Core.dll").FileVersion;
-            var executableName = Path.GetFileName(Assembly.GetExecutingAssembly().CodeBase);
+            var executableName = Assembly.GetExecutingAssembly().GetName().Name;
             Console.Out.WriteLine(string.Format("{0} v.{1}", executableName, version));
             Console.Out.WriteLine(string.Format("Usage: {0} [{1}<expression>] <input_file>", executableName, ArgStartExpression));
             Console.Out.WriteLine(string.Format("\t<input_file>: the grammar definition file", ArgStartExpression));
