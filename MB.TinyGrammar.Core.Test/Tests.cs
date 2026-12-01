@@ -200,6 +200,55 @@ namespace MB.TinyGrammar.Core.Test
         }
 
         [Fact]
+        public void GenerationStopsAtTheDefaultIterationLimit()
+        {
+            var grammar = new Grammar();
+            grammar.AddSubstitution("A", "x {A}");
+
+            var error = Assert.Throws<TinyGrammarException>(() => grammar.ApplyAllSubstitutions());
+
+            Assert.Equal("Generation did not converge within 1000 passes.", error.Message);
+        }
+
+        [Fact]
+        public void GenerationCanApplySeveralSubstitutionsInOneIteration()
+        {
+            var grammar = new Grammar();
+            grammar.AddSubstitution("A", "x");
+            grammar.AddSubstitution("B", "y");
+            grammar.AddSubstitution("C", "z");
+            var start = new Sentence("{A} {B} {C}");
+
+            var result = grammar.ApplyAllSubstitutions(start, maxIterations: 2);
+
+            Assert.Equal("x y z", result.FinalOutput);
+        }
+
+        [Fact]
+        public void GenerationUsesTheSpecifiedIterationLimit()
+        {
+            var grammar = new Grammar();
+            grammar.AddSubstitution("A", "{B}");
+            grammar.AddSubstitution("B", "x");
+
+            var error = Assert.Throws<TinyGrammarException>(() => grammar.ApplyAllSubstitutions(maxIterations: 2));
+
+            Assert.Equal("Generation did not converge within 2 passes.", error.Message);
+            Assert.Equal("x", grammar.ApplyAllSubstitutions(maxIterations: 3).FinalOutput);
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(-1)]
+        public void GenerationRequiresAPositiveIterationLimit(int maxIterations)
+        {
+            var grammar = new Grammar();
+            grammar.AddSubstitution("A", "x");
+
+            Assert.Throws<ArgumentOutOfRangeException>("maxIterations", () => grammar.ApplyAllSubstitutions(maxIterations));
+        }
+
+        [Fact]
         public void ParseFromFile()
         {
             var parser = new TextParser();

@@ -83,10 +83,18 @@ namespace MB.TinyGrammar.ConsoleApplication
 
             Sentence result;
 
-            if (startExpression!=null)
-                result = g.ApplyAllSubstitutions(new Sentence(startExpression));
-            else
-                result = g.ApplyAllSubstitutions(); // default start symbol
+            try
+            {
+                result = startExpression != null
+                    ? g.ApplyAllSubstitutions(new Sentence(startExpression))
+                    : g.ApplyAllSubstitutions();
+            }
+            catch (TinyGrammarException ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                Environment.ExitCode = 1;
+                return;
+            }
 
             Console.WriteLine(result.FinalOutput);
         }

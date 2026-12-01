@@ -10,6 +10,8 @@ namespace MB.TinyGrammar.Core
 {
     public class Grammar
     {
+        private const int DefaultMaxIterations = 1000;
+
         protected List<Symbol> _symbols;
         public IList<Symbol> Symbols { get { return _symbols.AsReadOnly(); } }
 
@@ -60,24 +62,36 @@ namespace MB.TinyGrammar.Core
         }
         public Sentence ApplyAllSubstitutions()
         {
+            return ApplyAllSubstitutions(DefaultMaxIterations);
+        }
+
+        public Sentence ApplyAllSubstitutions(int maxIterations)
+        {
             if (StartSymbol == null)
                 throw new TinyGrammarException("No symbols found.");
 
             var startSentence = Sentence.FromSymbol(StartSymbol);
 
-            return ApplyAllSubstitutions(startSentence);
+            return ApplyAllSubstitutions(startSentence, maxIterations);
         }
 
         public Sentence ApplyAllSubstitutions(Sentence startSentence)
         {
+            return ApplyAllSubstitutions(startSentence, DefaultMaxIterations);
+        }
+
+        public Sentence ApplyAllSubstitutions(Sentence startSentence, int maxIterations)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxIterations);
+
             var result = new Sentence(startSentence.Expression);
 
             var namesToSearch = (from s in Symbols select s.Name).ToArray();
 
-            while (true) // warning: possible infinite loop (A->AA generates A, AA, AAAA, ...)
+            for (var iteration = 0; iteration < maxIterations; iteration++)
             {
                 var prevExpression = result.Expression;
-                foreach(var name in result.GetSymbolNames(namesToSearch))
+                foreach (var name in result.GetSymbolNames(namesToSearch))
                 {
                     var symbol = Symbols.First(s => s.Name == name);
                     result = ApplyRandomSubstitution(result, symbol);
@@ -85,6 +99,8 @@ namespace MB.TinyGrammar.Core
 
                 if (prevExpression == result.Expression) return result;
             }
+
+            throw new TinyGrammarException($"Generation did not converge within {maxIterations} passes.");
         }
 
         public Sentence ApplyRandomSubstitution(Sentence sentence, Symbol symbol)
